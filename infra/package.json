@@ -1,0 +1,12 @@
+{
+  "name": "@hummingbird/aviary-infra",
+  "private": true,
+  "engines": {
+    "node": ">=24.11.1"
+  },
+  "volta": {
+    "node": "24.11.1"
+  },
+  "workspaces": [],
+  "devDependencies": {}
+}
