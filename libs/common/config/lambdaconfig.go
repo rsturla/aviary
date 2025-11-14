@@ -1,4 +1,4 @@
-package lambdaconfig
+package config
 
 import (
 	"context"
