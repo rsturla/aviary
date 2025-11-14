@@ -1,0 +1,21 @@
+build arch="arm64":
+  #!/usr/bin/env bash
+  OUTPUT_DIR="$(pwd)/bin"
+  mkdir -p "$OUTPUT_DIR"
+  echo "Building all functions into $OUTPUT_DIR (architecture: {{arch}})"
+  find ./cmd/functions -name main.go | while read -r f; do
+    dir=$(dirname "$f")
+    rel_path=$(realpath --relative-to=./cmd/functions "$dir")
+    out="$OUTPUT_DIR/$rel_path/bootstrap"
+    mkdir -p "$(dirname "$out")"
+    echo "Building $f -> $out"
+    (cd "$dir" && CGO_ENABLED=0 GOOS=linux GOARCH={{arch}} go build -ldflags="-s -w" -o "$out" .)
+  done
+
+test:
+	@echo "Running unit tests..."
+	@go test ./... -v
+
+bench:
+	@echo "Running benchmark tests..."
+	@go test ./... -bench=. -benchmem -v
