@@ -38,6 +38,35 @@ Follow the `.editorconfig` settings:
 - **Trailing whitespace**: Trimmed (except in Markdown)
 - **Final newline**: Always insert
 
+## Testing Standards
+
+### Table-Driven Tests and Benchmarks
+
+Prefer table-driven tests and benchmarks for better maintainability and readability:
+
+- **Tests**: Use table-driven tests (slice of test cases) instead of individual test functions when testing similar scenarios
+- **Benchmarks**: Use table-driven benchmarks with `b.Run()` to group related benchmarks and reduce code duplication
+- **Benefits**: Easier to add new test cases, better organization, less boilerplate code
+
+Example:
+```go
+func BenchmarkFunction(b *testing.B) {
+  tests := []struct {
+    name string
+    args []any
+  }{
+    {name: "case1", args: []any{"key", "value"}},
+    {name: "case2", args: []any{"k1", "v1", "k2", "v2"}},
+  }
+
+  for _, tt := range tests {
+    b.Run(tt.name, func(b *testing.B) {
+      // benchmark code
+    })
+  }
+}
+```
+
 ## Development Environment
 
 - **Go services**: Use the Go workspace in `services/` directory
